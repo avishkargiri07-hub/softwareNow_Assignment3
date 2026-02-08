@@ -1,0 +1,127 @@
+from tkinter import *;
+import os;
+from tkinter import filedialog;
+import cv2;
+
+
+from PIL import Image,ImageTk;
+
+image1=" ";
+class Create_Windows:
+
+
+    def __init__ (self):
+      print("canvas");
+
+    def create_canvas(self):
+
+
+
+        root = Tk();
+
+        root.geometry("1000x900");
+        root.resizable(width=FALSE, height=FALSE);
+
+        menu = Menu(root);
+        root.config(menu=menu);
+
+
+        fileMenu = Menu(menu);
+
+
+        menu.add_cascade(menu=fileMenu, label='File');
+        fileMenu.add_command(label='Open', command=self.open_file);
+
+
+        fileMenu.add_separator();
+        fileMenu.add_command(label="Save", command=self.file_save);
+        fileMenu.add_separator();
+        fileMenu.add_command(label="Save_As", command=self.file_saveAs);
+        fileMenu.add_separator();
+        fileMenu.add_command(label="Exit", command=self.file_exit);
+        fileMenu.add_separator();
+
+        fileEdit = Menu(menu);
+        menu.add_cascade(menu=fileEdit, label='Edit');
+        fileEdit.add_command(label='Undo', command=self.file_Undo);
+        fileEdit.add_separator();
+        fileEdit.add_command(label="Redo", command=self.file_Redo);
+        fileEdit.add_separator();
+
+        tool_kit = Frame(root, bg='Grey', width=300, height=900);
+        tool_kit.pack(side=LEFT);
+
+        main_image = Frame(root, bg='Red', width=700, height=900);
+        main_image.pack(side=RIGHT);
+
+
+
+        #if self.image1:
+
+        #  img=cv2.imread(self.image1);
+        #  cv2.imshow('img',img);
+        #  cv2.waitKey(0);
+
+
+        root.mainloop();
+
+
+
+
+
+    def open_file(self):
+
+        file_type = [('jpg files', '*.jpg'), ('png files', '*.png'), ('bmp files', '*.bmp')];
+        load_file = filedialog.askopenfilename(initialdir='/'
+                                               , title='Select your file', filetypes=file_type);
+
+
+        img = cv2.imread(load_file);
+        #self.image1=load_file;
+        image1=Image.open(img);
+        image1_photo=ImageTk.PhotoImage(image1);
+        print(image1_photo);
+
+        # cv2.imshow('image', img);
+        # cv2.waitKey(0);
+
+
+    def create_frame(self,root):
+        print(root)
+
+
+    def file_save(self):
+        print("file save");
+
+    def file_saveAs(self):
+        print("file saveas");
+
+    def file_exit(self):
+
+        exit(0);
+
+    def file_Undo(self):
+        print("undo");
+
+    def file_Redo(self):
+        print("Redo");
+
+
+
+
+
+
+class Process_Image:
+
+    def __init__(self):
+        print("image");
+
+
+def main():
+    canvas = Create_Windows();
+    canvas.create_canvas();
+
+
+
+
+main();
